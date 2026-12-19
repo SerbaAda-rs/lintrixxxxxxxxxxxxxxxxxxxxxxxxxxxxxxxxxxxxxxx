@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Lintrix - Aplikasi pembelajaran dan kalkulator matriks." />
+
+    <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/static/img/favicon.png" />
+    <title>Lintrix</title>
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script src="/static/js/app.js" defer></script>
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="brand" id="brandHome" title="Kembali ke beranda">
+          <img class="logo" src="/static/img/logo.png" alt="Logo Lintrix" />
+          <div class="brand-text">
+            <h2>Lintrix</h2>
+            <small>Linear & Matrix</small>
+          </div>
+        </div>
+
+        <div class="navbar-actions">
+          <button id="navHistoryBtn" class="secondary-button nav-button">📜 Riwayat</button>
+          <button id="themeToggle">☀ Light Mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HALAMAN 1: INTRO -->
+      <section id="introPage" class="app-page intro-page">
+        <div class="intro-content">
+          <div class="intro-badge">WELCOME TO LINTRIX</div>
+
+          <img class="intro-logo" src="/static/img/logo.png" alt="Logo Lintrix" />
+
+          <h1>
+            Kalkulator
+            <span>Lintrix</span>
+          </h1>
+
+          <p>Pelajari dan selesaikan berbagai persoalan matriks melalui perhitungan otomatis, pecahan eksak, dan langkah penyelesaian yang terstruktur.</p>
+
+          <button id="startButton" class="primary-button intro-button">Mulai Sekarang →</button>
+
+          <div class="intro-footer">Learn · Calculate · Understand</div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: PILIH KATEGORI MATRIKS -->
+      <section id="methodPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>LINTRIX WORKSPACE</p>
+          <h1>Kategori <span>Lintrix</span></h1>
+          <p>Pilih operasi atau metode perhitungan yang ingin kamu gunakan.</p>
+        </div>
+
+        <div class="method-grid">
+          <button class="method-card active-card" id="matrixOperationMethod">
+            <div class="method-icon">＋</div>
+            <h3>Operasi Matriks</h3>
+            <p>Penjumlahan, pengurangan, perkalian, & kalkulator ekspresi matriks dinamis.</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="inverseMethod">
+            <div class="method-icon">A⁻¹</div>
+            <h3>Invers Matriks</h3>
+            <p>Mencari invers matriks persegi via OBE Gauss-Jordan & Metode Adjoin.</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="obeMethod" data-method="obe">
+            <div class="method-icon">▤</div>
+            <h3>Operasi Baris Elementer</h3>
+            <p>Eliminasi Gauss-Jordan dan bentuk RREF.</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="cramerMethod">
+            <div class="method-icon">C</div>
+            <h3>Metode Cramer</h3>
+            <p>Menyelesaikan sistem persamaan linear dengan aturan determinan.</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="determinantMethod">
+            <div class="method-icon">|A|</div>
+            <h3>Determinan</h3>
+            <p>Menghitung nilai determinan matriks (Ekspansi Kofaktor & Sarrus).</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="transposeMethod">
+            <div class="method-icon">Aᵀ</div>
+            <h3>Transpose</h3>
+            <p>Mengubah baris menjadi kolom.</p>
+            <span class="available-label">Tersedia →</span>
+          </button>
+
+          <button class="method-card active-card" id="historyMethodCard">
+            <div class="method-icon">📜</div>
+            <h3>Riwayat Perhitungan</h3>
+            <p>Arsip hasil perhitungan tersimpan permanen di database SQLite.</p>
+            <span class="available-label">Database →</span>
+          </button>
+        </div>
+
+        <button class="secondary-button back-button" id="backToIntro">← Kembali</button>
+      </section>
+
+      <!-- HALAMAN 3: PILIH JENIS OBE -->
+      <section id="obeChoicePage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>OPERASI BARIS ELEMENTER</p>
+          <h1>Pilih <span>Jenis OBE</span></h1>
+          <p>Pilih jenis input yang ingin kamu gunakan.</p>
+        </div>
+
+        <div class="method-grid">
+          <button class="method-card active-card" id="obeMatrixChoice">
+            <div class="method-icon">▦</div>
+            <h3>OBE Matriks</h3>
+            <p>Masukkan matriks augmented atau matriks biasa secara langsung.</p>
+            <span class="available-label">Mulai →</span>
+          </button>
+
+          <button class="method-card active-card" id="obeEquationChoice">
+            <div class="method-icon">ƒ(x)</div>
+            <h3>OBE Persamaan</h3>
+            <p>Masukkan sistem persamaan linear dan ubah otomatis menjadi matriks augmented.</p>
+            <span class="available-label">Mulai →</span>
+          </button>
+        </div>
+
+        <button class="secondary-button back-button" id="backToMethodFromObe">← Kembali ke Kategori</button>
+      </section>
+
+      <!-- HALAMAN 4: OBE PERSAMAAN -->
+      <section id="equationPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>OBE EQUATION SOLVER</p>
+          <h1>Sistem <span>Persamaan Linear</span></h1>
+          <p>Masukkan setiap persamaan dalam bentuk linear, misalnya 2x + y = 5.</p>
+        </div>
+
+        <button class="secondary-button back-button" id="backToObeChoice">← Kembali ke Pilihan OBE</button>
+
+        <div class="workspace">
+          <section class="card">
+            <h2>Input Persamaan</h2>
+            <p class="description">Gunakan satu baris untuk setiap persamaan.</p>
+
+            <div class="size-control">
+              <div>
+                <label for="equationCount"> Jumlah persamaan </label>
+
+                <input type="number" id="equationCount" min="1" max="10" value="2" />
+              </div>
+
+              <button id="applyEquationCount">Terapkan</button>
+            </div>
+
+            <div id="equationInputs" style="display: grid; gap: 12px; margin: 18px 0"></div>
+
+            <div class="button-group">
+              <button id="clearEquations" class="secondary-button">Bersihkan</button>
+
+              <button id="solveEquations" class="primary-button">Selesaikan →</button>
+            </div>
+
+            <p id="equationError" role="alert"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hasil Penyelesaian</h2>
+
+            <p class="description">Matriks augmented, hasil RREF, dan langkah OBE akan muncul di sini.</p>
+
+            <div id="equationEmptyState">
+              <div class="empty-icon">∑</div>
+
+              <h3>Belum ada hasil</h3>
+
+              <p>Masukkan persamaan lalu tekan Selesaikan.</p>
+            </div>
+
+            <div id="equationResultContent" hidden>
+              <h3>Matriks Augmented</h3>
+              <div id="equationInitialMatrix" class="matrix-container"></div>
+
+              <hr />
+
+              <h3>Hasil RREF</h3>
+              <div id="equationResultMatrix" class="matrix-container"></div>
+
+              <div id="equationSolution" style="margin-top: 16px"></div>
+
+              <hr />
+
+              <h3>Langkah Pengerjaan</h3>
+              <div id="equationStepsList"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5: KALKULATOR OBE MATRIKS -->
+      <section id="calculatorPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>MATRIX CALCULATOR</p>
+          <h1>Eliminasi <span>Gauss-Jordan</span></h1>
+          <p>Masukkan elemen matriks dan lihat langkah penyelesaian secara lengkap.</p>
+        </div>
+
+        <button class="secondary-button back-button" id="backToMethod">← Kembali ke Kategori</button>
+
+        <div class="workspace">
+          <section class="card">
+            <h2>Input Matriks</h2>
+            <p class="description">Masukkan ukuran dan elemen matriks.</p>
+
+            <div class="size-control">
+              <div>
+                <label for="rows">Baris</label>
+                <input type="number" id="rows" value="2" min="1" />
+              </div>
+
+              <span>×</span>
+
+              <div>
+                <label for="cols">Kolom</label>
+                <input type="number" id="cols" value="3" min="1" />
+              </div>
+
+              <button id="applySize">Terapkan</button>
+            </div>
+
+            <h3>Matriks A</h3>
+
+            <div class="matrix-container">
+              <div id="matrixGrid"></div>
+            </div>
+
+            <div class="operation">
+              <label for="operation"> Metode perhitungan </label>
+
+              <select id="operation">
+                <option value="rref">Eliminasi Gauss-Jordan (OBE)</option>
+              </select>
+            </div>
+
+            <div class="button-group">
+              <button id="clearButton" class="secondary-button">Bersihkan</button>
+
+              <button id="solveButton" class="primary-button">Hitung Matriks →</button>
+            </div>
+
+            <p id="errorMessage"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hasil Perhitungan</h2>
+
+            <p class="description">Hasil dan langkah penyelesaian akan ditampilkan di sini.</p>
+
+            <div id="emptyState">
+              <div class="empty-icon">∑</div>
+
+              <h3>Belum ada hasil</h3>
+
+              <p>Masukkan matriks dan tekan tombol Hitung Matriks.</p>
+            </div>
+
+            <div id="resultContent" hidden>
+              <h3>Hasil RREF</h3>
+              <div id="resultMatrix"></div>
+
+              <hr />
+
+              <h3>Langkah Pengerjaan</h3>
+              <div id="stepsList"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HALAMAN 6: OPERASI MATRIKS & KALKULATOR EKSPRESI DINAMIS -->
+      <section id="matrixOperationPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>MATRIX OPERATIONS & EXPRESSION CALCULATOR</p>
+          <h1>Operasi <span>Matriks</span></h1>
+          <p>Pilih opsi mode perhitungan: operasi dasar dua matriks atau kalkulator ekspresi matriks bebas.</p>
+        </div>
+
+        <button class="secondary-button back-button" id="backFromOperation">← Kembali ke Kategori</button>
+
+        <div class="workspace">
+          <section class="card">
+            <h2>Opsi & Input Matriks</h2>
+            <p class="description">Tentukan opsi operasi, jumlah matriks yang didefinisikan, dan ukurannya.</p>
+
+            <div class="operation" style="margin-top: 0; margin-bottom: 20px">
+              <label for="opTypeSelect">Opsi Mode Perhitungan</label>
+              <select id="opTypeSelect">
+                <option value="ekspresi">Kalkulator Ekspresi Matriks Bebas (Dinamis)</option>
+                <option value="tambah">Penjumlahan Dua Matriks (A + B)</option>
+                <option value="kurang">Pengurangan Dua Matriks (A - B)</option>
+                <option value="kali">Perkalian Dua Matriks (A × B)</option>
+              </select>
+            </div>
+
+            <!-- Opsi Jumlah Matriks (khusus mode ekspresi dinamis) -->
+            <div id="opMatrixCountWrapper" class="operation" style="margin-top: 0; margin-bottom: 20px">
+              <label for="opMatrixCountSelect">Jumlah Matriks yang Didefinisikan</label>
+              <select id="opMatrixCountSelect">
+                <option value="1">1 Matriks (A)</option>
+                <option value="2">2 Matriks (A, B)</option>
+                <option value="3" selected>3 Matriks (A, B, C)</option>
+                <option value="4">4 Matriks (A, B, C, D)</option>
+              </select>
+            </div>
+
+            <!-- Container Dinamis Matriks A, B, C, D -->
+            <div id="dynamicMatricesContainer" style="display: flex; flex-direction: column; gap: 20px"></div>
+
+            <!-- Input Rumus Ekspresi Bebas -->
+            <div id="opExpressionWrapper" class="operation" style="margin-top: 22px">
+              <label for="opExpressionInput">Masukkan Rumus / Ekspresi Matriks</label>
+              <input
+                type="text"
+                id="opExpressionInput"
+                value=""
+                placeholder="Contoh: C * A  atau  A^T * (A + B)  atau  (C * B)^T"
+                style="width: 100%; padding: 12px; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 9px"
+              />
+              <p style="color: var(--muted); font-size: 11px; margin-top: 8px; line-height: 1.6">
+                Operator yang didukung: <code>+</code> (tambah), <code>-</code> (kurang), <code>*</code> (kali), <code>^T</code> (transpose), dan tanda kurung <code>(...)</code>.
+              </p>
+            </div>
+
+            <div class="button-group">
+              <button id="clearOpButton" class="secondary-button">Bersihkan</button>
+              <button id="solveOpButton" class="primary-button">Hitung Operasi →</button>
+            </div>
+
+            <p id="opErrorMessage" style="color: var(--danger); font-size: 12px; margin-top: 12px"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hasil & Langkah Perhitungan</h2>
+            <p class="description">Matriks hasil akhir dan rincian langkah tiap tahapan operasi akan ditampilkan di sini.</p>
+
+            <div id="opEmptyState" style="min-height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+              <div class="empty-icon">＋</div>
+              <h3>Belum ada hasil</h3>
+              <p style="max-width: 260px; color: var(--muted); font-size: 12px; line-height: 1.7">Atur ukuran matriks, isi elemen angkanya, lalu tekan Hitung Operasi.</p>
+            </div>
+
+            <div id="opResultContent" hidden>
+              <h3>Matriks Hasil Akhir</h3>
+              <div
+                id="opResultMatrix"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 15px;
+                  margin-bottom: 20px;
+                  background: var(--input);
+                  border-left: 2px solid var(--success);
+                  border-right: 2px solid var(--success);
+                  border-radius: 5px;
+                  overflow-x: auto;
+                "
+              ></div>
+              <hr />
+              <h3 style="margin-top: 15px">Langkah Pengerjaan</h3>
+              <div id="opStepsList" style="display: flex; flex-direction: column; gap: 12px"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HALAMAN 7: INVERS MATRIKS, DETERMINAN, & TRANSPOSE -->
+      <section id="singleMatrixPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p id="singlePageBadge">MATRIX CALCULATOR</p>
+          <h1 id="singlePageTitle">Invers <span>Matriks</span></h1>
+          <p id="singlePageSubtitle">Masukkan elemen matriks dan lihat langkah penyelesaian lengkap.</p>
+        </div>
+
+        <button class="secondary-button back-button" id="backFromSingle">← Kembali ke Kategori</button>
+
+        <div class="workspace">
+          <section class="card">
+            <h2>Input Matriks A</h2>
+            <p class="description" id="singleInputDesc">Masukkan ukuran baris dan kolom serta elemen matriks.</p>
+
+            <div class="size-control">
+              <div>
+                <label for="singleRows">Baris</label>
+                <input type="number" id="singleRows" value="3" min="1" max="6" />
+              </div>
+              <span id="singleDimSep">×</span>
+              <div id="singleColsWrapper">
+                <label for="singleCols">Kolom</label>
+                <input type="number" id="singleCols" value="3" min="1" max="6" />
+              </div>
+              <button id="applySingleSize" class="primary-button" style="padding: 10px 14px; border-radius: 8px">Terapkan</button>
+            </div>
+
+            <div class="matrix-container">
+              <div id="singleGrid" style="display: grid; gap: 9px; margin: auto"></div>
+            </div>
+
+            <div class="operation" id="singleMethodWrapper">
+              <label for="singleSubMethod">Opsi Metode Perhitungan</label>
+              <select id="singleSubMethod"></select>
+            </div>
+
+            <div class="button-group">
+              <button id="clearSingleButton" class="secondary-button">Bersihkan</button>
+              <button id="solveSingleButton" class="primary-button">Hitung Sekarang →</button>
+            </div>
+
+            <p id="singleErrorMessage" style="color: var(--danger); font-size: 12px; margin-top: 12px"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hasil Perhitungan</h2>
+            <p class="description">Hasil eksak (pecahan) dan tahapan penyelesaian matematis ditampilkan di sini.</p>
+
+            <div id="singleEmptyState" style="min-height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+              <div class="empty-icon" id="singleEmptyIcon">A⁻¹</div>
+              <h3>Belum ada hasil</h3>
+              <p style="max-width: 260px; color: var(--muted); font-size: 12px; line-height: 1.7">Masukkan elemen matriks lalu tekan Hitung Sekarang.</p>
+            </div>
+
+            <div id="singleResultContent" hidden>
+              <h3 id="singleResultLabel">Hasil Matriks</h3>
+              <div id="singleScalarBox" hidden style="padding: 18px; margin-bottom: 20px; background: var(--input); border-left: 3px solid var(--success); border-radius: 8px; font-size: 20px; font-weight: bold; color: var(--success)"></div>
+              <div
+                id="singleResultMatrix"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 15px;
+                  margin-bottom: 20px;
+                  background: var(--input);
+                  border-left: 2px solid var(--success);
+                  border-right: 2px solid var(--success);
+                  border-radius: 5px;
+                  overflow-x: auto;
+                "
+              ></div>
+              <hr />
+              <h3 style="margin-top: 15px">Langkah Pengerjaan</h3>
+              <div id="singleStepsList" style="display: flex; flex-direction: column; gap: 12px"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HALAMAN 8: METODE CRAMER (SPL) -->
+      <section id="cramerPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>CRAMER'S RULE SOLVER</p>
+          <h1>Metode <span>Cramer</span></h1>
+          <p>Selesaikan Sistem Persamaan Linear n persamaan dengan n variabel menggunakan aturan determinan.</p>
+        </div>
+
+        <button class="secondary-button back-button" id="backFromCramer">← Kembali ke Kategori</button>
+
+        <div class="workspace">
+          <section class="card">
+            <h2>Opsi & Input SPL</h2>
+            <p class="description">Pilih mode input (Matriks Koefisien atau Teks Persamaan), set variabel, dan jumlah variabel.</p>
+
+            <div class="operation" style="margin-top: 0; margin-bottom: 18px">
+              <label for="cramerInputMode">Opsi Mode Input SPL</label>
+              <select id="cramerInputMode">
+                <option value="matrix">Input Matriks Koefisien [A | b]</option>
+                <option value="text">Input Teks Persamaan Langsung</option>
+              </select>
+            </div>
+
+            <div class="size-control">
+              <div>
+                <label for="cramerSize">Jumlah Variabel (n)</label>
+                <input type="number" id="cramerSize" value="3" min="2" max="5" />
+              </div>
+              <div>
+                <label for="cramerVarSet">Set Nama Variabel</label>
+                <select id="cramerVarSet" style="padding: 10px; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px">
+                  <option value="xyz">x, y, z</option>
+                  <option value="abc">a, b, c</option>
+                  <option value="x123">x1, x2, x3</option>
+                </select>
+              </div>
+              <button id="applyCramerSize" class="primary-button" style="padding: 10px 14px; border-radius: 8px">Terapkan</button>
+            </div>
+
+            <!-- Mode Matrix [A | b] -->
+            <div id="cramerMatrixWrapper" class="matrix-container">
+              <div id="cramerGrid" style="display: grid; gap: 9px; margin: auto"></div>
+            </div>
+
+            <!-- Mode Teks Persamaan -->
+            <div id="cramerTextWrapper" hidden>
+              <label for="cramerTextArea" style="display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px"> Ketik Persamaan Linear (satu persamaan per baris): </label>
+              <textarea
+                id="cramerTextArea"
+                rows="5"
+                placeholder="Contoh:&#10;3x + 4y - 5z = 12&#10;2x + 5y + z = 17&#10;6x - 2y + 3z = 17"
+                style="width: 100%; padding: 12px; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 9px; font-family: inherit; resize: vertical"
+              ></textarea>
+            </div>
+
+            <div class="button-group">
+              <button id="clearCramerButton" class="secondary-button">Bersihkan</button>
+              <button id="solveCramerButton" class="primary-button">Selesaikan SPL →</button>
+            </div>
+
+            <p id="cramerErrorMessage" style="color: var(--danger); font-size: 12px; margin-top: 12px"></p>
+          </section>
+
+          <section class="card">
+            <h2>Hasil Metode Cramer</h2>
+            <p class="description">Nilai determinan utama (D), determinan tiap variabel, dan himpunan solusi eksak.</p>
+
+            <div id="cramerEmptyState" style="min-height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+              <div class="empty-icon">C</div>
+              <h3>Belum ada hasil</h3>
+              <p style="max-width: 260px; color: var(--muted); font-size: 12px; line-height: 1.7">Isi persamaan atau matriks koefisien SPL, lalu klik Selesaikan SPL.</p>
+            </div>
+
+            <div id="cramerResultContent" hidden>
+              <h3>Himpunan Penyelesaian</h3>
+              <div id="cramerSolutionBox" style="padding: 16px; margin-bottom: 20px; background: var(--input); border-left: 3px solid var(--success); border-radius: 8px; line-height: 1.9"></div>
+              <hr />
+              <h3 style="margin-top: 15px">Langkah Pengerjaan</h3>
+              <div id="cramerStepsList" style="display: flex; flex-direction: column; gap: 12px"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HALAMAN 9: RIWAYAT PERHITUNGAN (DATABASE SQLITE) -->
+      <section id="historyPage" class="app-page" hidden>
+        <div class="page-heading">
+          <p>SQLITE PERSISTENT STORAGE · backend/database/history.db</p>
+          <h1>Riwayat <span>Perhitungan</span></h1>
+          <p>Seluruh hasil perhitungan tersimpan otomatis di database SQLite lokal sehingga tetap aman meskipun browser di-refresh.</p>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px">
+          <button class="secondary-button" id="backFromHistory" style="padding: 11px 16px; border-radius: 9px; font-size: 12px">← Kembali ke Kategori</button>
+          <button class="primary-button" id="refreshHistoryBtn" style="padding: 11px 16px; border-radius: 9px; font-size: 12px">🔄 Muat Ulang Riwayat</button>
+          <button class="secondary-button" id="clearHistoryBtn" style="padding: 11px 16px; border-radius: 9px; font-size: 12px; color: var(--danger); border-color: var(--danger)">🗑️ Hapus Semua Riwayat</button>
+          <button class="primary-button" id="downloadPdfBtn" style="padding: 11px 16px; border-radius: 9px; font-size: 12px">📄 Download PDF</button>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Arsip Perhitungan Tersimpan</h2>
+          <p class="description">Menampilkan log perhitungan terbaru beserta langkah-langkah penyelesaiannya.</p>
+          <div id="historyListContainer" style="display: flex; flex-direction: column; gap: 14px"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Lintrix · Teknik Informatika STT Pratama Adi · Powered by Python & SQLite</footer>
+  </body>
+      <!-- KOTAK PILIHAN DOWNLOAD PDF -->
+    <div id="pdfModal" class="modal-overlay" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+        <h2 id="pdfModalTitle">📄 Download Riwayat PDF</h2>
+        <p class="description">Pilih kategori perhitungan yang ingin dimasukkan ke dalam PDF.</p>
+
+        <div class="pdf-options">
+          <label class="pdf-option pdf-option-all">
+            <input type="checkbox" id="pdfAll" checked />
+            <span>Semua Kategori</span>
+          </label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="operasi" /><span>Operasi Matriks</span></label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="invers" /><span>Invers Matriks</span></label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="obe" /><span>Operasi Baris Elementer</span></label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="cramer" /><span>Metode Cramer</span></label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="determinan" /><span>Determinan</span></label>
+          <label class="pdf-option"><input type="checkbox" class="pdf-cat" value="transpose" /><span>Transpose</span></label>
+        </div>
+
+        <label class="pdf-option pdf-steps">
+          <input type="checkbox" id="pdfSteps" checked />
+          <span>Sertakan langkah pengerjaan</span>
+        </label>
+
+        <p id="pdfModalError"></p>
+
+        <div class="button-group">
+          <button class="secondary-button" id="pdfCancelBtn">Batal</button>
+          <button class="primary-button" id="pdfConfirmBtn">Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+
+</html>
+
+    <footer>...</footer>
+
+    <!-- KOTAK PILIHAN DOWNLOAD PDF -->
+    <div id="pdfModal" ...> ... </div>
+  </body>
+</html>
